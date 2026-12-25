@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="de" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zyreex Streams — Community Hub</title>
+    <!-- Tailwind CSS für modernes, responsives Styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Inter Schriftart -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        surface: '#11131a',
+                        surfaceLight: '#1a1d28',
+                        borderSubtle: '#262a3a',
+                        accentPurple: '#9146ff',
+                        accentRed: '#ff3b3b',
+                        accentDiscord: '#5865f2',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-[#0a0b10] text-slate-100 font-sans antialiased selection:bg-purple-500/30 selection:text-purple-200 overflow-x-hidden">
+
+    <!-- =================================================================
+         1. SCHMALE TOP-NAVIGATION & SOCIAL-REDIRECTS
+         ================================================================= -->
+    <header class="sticky top-0 z-50 bg-[#0a0b10]/85 backdrop-blur-md border-b border-borderSubtle">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+            <!-- Brand / Logo -->
+            <a href="#stream" class="flex items-center gap-3 shrink-0 group">
+                <img id="nav-avatar" src="https://placehold.co/80x80/1a1d28/9146ff?text=Z" alt="Zyreex Profilbild"
+                     onerror="this.src='https://placehold.co/80x80/1a1d28/9146ff?text=Z'"
+                     class="w-9 h-9 rounded-full object-cover border border-borderSubtle group-hover:border-accentPurple transition">
+                <span class="font-bold text-base sm:text-lg tracking-tight text-white">zyreex<span class="text-accentPurple">_tv</span></span>
+            </a>
+
+            <!-- Bereichs-Navigation (Desktop) -->
+            <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-400">
+                <a href="#stream" class="hover:text-white transition">Stream</a>
+                <a href="#projekt" id="nav-project-link" class="hover:text-white transition hidden">Projekt</a>
+                <a href="#channels" class="hover:text-white transition">Channels</a>
+                <a href="#clips" class="hover:text-white transition">Clips</a>
+                <a href="#discord" class="hover:text-white transition">Discord & Regeln</a>
+            </nav>
+
+            <!-- Social-Media-Icons als direkte Redirects -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <a href="https://www.twitch.tv/zyreex_tv" target="_blank" rel="noopener noreferrer" title="Twitch"
+                   class="p-2 rounded-lg bg-surfaceLight border border-borderSubtle text-slate-300 hover:text-white hover:border-accentPurple transition">
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"/></svg>
+                </a>
+                <a href="https://www.youtube.com/channel/UC_LPcw9EC06mOgtAjauAcNA" target="_blank" rel="noopener noreferrer" title="YouTube Hauptkanal"
+                   class="p-2 rounded-lg bg-surfaceLight border border-borderSubtle text-slate-300 hover:text-white hover:border-accentRed transition">
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                </a>
+                <a href="https://www.youtube.com/channel/UCEOV41X-EflLj5SdlVhZqKg" target="_blank" rel="noopener noreferrer" title="YouTube Uncut / VODs"
+                   class="p-2 rounded-lg bg-surfaceLight border border-borderSubtle text-slate-300 hover:text-white hover:border-amber-400 transition">
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+                </a>
+                <a href="https://discord.gg/kjgb3KeqCz" target="_blank" rel="noopener noreferrer" title="Discord"
+                   class="p-2 rounded-lg bg-surfaceLight border border-borderSubtle text-slate-300 hover:text-white hover:border-accentDiscord transition">
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-16 sm:space-y-24">
+
+        <!-- =================================================================
+             2. HERO & TWITCH STREAM EMBED
+             ================================================================= -->
+        <section id="stream" class="scroll-mt-24 space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div class="flex items-center gap-4">
+                    <img id="hero-avatar" src="https://placehold.co/160x160/1a1d28/9146ff?text=Z" alt="zyreex_tv"
+                         onerror="this.src='https://placehold.co/160x160/1a1d28/9146ff?text=Z'"
+                         class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover border-2 border-borderSubtle shadow-lg">
+                    <div>
+                        <div class="flex items-center gap-2 mb-1">
+                            <span id="live-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-surfaceLight border border-borderSubtle text-slate-300">
+                                <span id="live-dot" class="w-2 h-2 rounded-full bg-slate-500"></span>
+                                <span id="live-text">Twitch Stream</span>
+                            </span>
+                        </div>
+                        <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white">Zyreex Streams</h1>
+                        <p class="text-sm sm:text-base text-slate-400">Der offizielle Community-Hub für Streams, VODs, Clips & gemeinsame Zockrunden.</p>
+                    </div>
+                </div>
+                <a href="https://www.twitch.tv/zyreex_tv" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-accentPurple hover:bg-purple-500 text-white font-semibold text-sm transition shadow-lg shadow-purple-900/20 shrink-0">
+                    Auf Twitch öffnen
+                </a>
+            </div>
+
+            <!-- Twitch Player Embed Container (wird per JS mit korrekter Domain/parent geladen) -->
+            <div class="rounded-2xl overflow-hidden border border-borderSubtle bg-surface shadow-2xl">
+                <div class="aspect-video w-full relative" id="twitch-embed-container">
+                    <!-- Fallback / Platzhalter bis JS das Embed einhängt -->
+                    <div class="w-full h-full flex flex-col items-center justify-center gap-3 text-slate-400 p-6 text-center">
+                        <p class="text-sm">Lade Twitch-Player für <strong class="text-white">zyreex_tv</strong>...</p>
+                        <p class="text-xs text-slate-500">Hinweis: Auf GitHub Pages läuft das Embed automatisch mit deiner Domain.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             3. UPCOMING PROJEKT (Wird ausgeblendet, wenn leer in HUB_CONFIG)
+             ================================================================= -->
+        <section id="projekt" class="scroll-mt-24 hidden">
+            <div class="relative overflow-hidden rounded-2xl border border-purple-500/30 bg-gradient-to-r from-[#1a1528] via-surface to-[#111827] p-6 sm:p-8 shadow-xl">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+                    <div class="space-y-2 max-w-2xl">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/15 border border-purple-500/30 text-purple-300 text-xs font-semibold uppercase tracking-wider">
+                            Upcoming Projekt
+                        </div>
+                        <h2 id="project-title" class="text-2xl sm:text-3xl font-bold text-white"></h2>
+                        <p id="project-description" class="text-slate-300 text-sm sm:text-base leading-relaxed"></p>
+                        <p id="project-date" class="text-xs sm:text-sm font-medium text-purple-300 pt-1 hidden"></p>
+                    </div>
+                    <a id="project-link" href="#" target="_blank" rel="noopener noreferrer"
+                       class="hidden inline-flex items-center justify-center px-5 py-3 rounded-xl bg-white text-slate-900 hover:bg-slate-200 font-semibold text-sm transition shrink-0">
+                        Mehr erfahren
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             4. CHANNELS (4 getrennte Karten: Twitch, YT, YT Uncut, Discord)
+             ================================================================= -->
+        <section id="channels" class="scroll-mt-24 space-y-6">
+            <div>
+                <h2 class="text-2xl sm:text-3xl font-bold text-white">Alle Channels</h2>
+                <p class="text-slate-400 text-sm sm:text-base mt-1">Schnellübersicht über alle Plattformen von zyreex_tv.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <!-- Karte 1: Twitch -->
+                <a href="https://www.twitch.tv/zyreex_tv" target="_blank" rel="noopener noreferrer"
+                   class="group flex flex-col justify-between p-6 rounded-2xl bg-surface border border-borderSubtle hover:border-accentPurple transition duration-200 hover:-translate-y-0.5">
+                    <div class="space-y-4">
+                        <div class="w-11 h-11 rounded-xl bg-purple-500/15 text-accentPurple flex items-center justify-center">
+                            <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"/></svg>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-white group-hover:text-purple-300 transition">Twitch</h3>
+                            <p class="text-sm text-slate-400 mt-1.5 leading-relaxed">
+                                Die Live-Zentrale: Hier laufen alle Streams, Community-Runden und spontanen Sessions.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-borderSubtle/70 flex items-center justify-between text-xs font-semibold text-purple-300">
+                        <span>@zyreex_tv</span>
+                        <span class="group-hover:translate-x-1 transition">&rarr;</span>
+                    </div>
+                </a>
+
+                <!-- Karte 2: YouTube Hauptkanal -->
+                <a href="https://www.youtube.com/channel/UC_LPcw9EC06mOgtAjauAcNA" target="_blank" rel="noopener noreferrer"
+                   class="group flex flex-col justify-between p-6 rounded-2xl bg-surface border border-borderSubtle hover:border-accentRed transition duration-200 hover:-translate-y-0.5">
+                    <div class="space-y-4">
+                        <div class="w-11 h-11 rounded-xl bg-red-500/15 text-accentRed flex items-center justify-center">
+                            <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-white group-hover:text-red-300 transition">YouTube</h3>
+                            <p class="text-sm text-slate-400 mt-1.5 leading-relaxed">
+                                Der Hauptkanal mit geschnittenen Videos, Highlights und ausgewählten Projekten.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-borderSubtle/70 flex items-center justify-between text-xs font-semibold text-red-300">
+                        <span>Hauptkanal</span>
+                        <span class="group-hover:translate-x-1 transition">&rarr;</span>
+                    </div>
+                </a>
+
+                <!-- Karte 3: YouTube Uncut / VODs -->
+                <a href="https://www.youtube.com/channel/UCEOV41X-EflLj5SdlVhZqKg" target="_blank" rel="noopener noreferrer"
+                   class="group flex flex-col justify-between p-6 rounded-2xl bg-surface border border-borderSubtle hover:border-amber-400 transition duration-200 hover:-translate-y-0.5">
+                    <div class="space-y-4">
+                        <div class="w-11 h-11 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center">
+                            <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-white group-hover:text-amber-300 transition">YouTube Uncut</h3>
+                            <p class="text-sm text-slate-400 mt-1.5 leading-relaxed">
+                                Das VOD-Archiv: Komplette, ungeschnittene Streams zum entspannten Nachholen.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-borderSubtle/70 flex items-center justify-between text-xs font-semibold text-amber-300">
+                        <span>VOD-Archiv</span>
+                        <span class="group-hover:translate-x-1 transition">&rarr;</span>
+                    </div>
+                </a>
+
+                <!-- Karte 4: Discord -->
+                <a href="https://discord.gg/kjgb3KeqCz" target="_blank" rel="noopener noreferrer"
+                   class="group flex flex-col justify-between p-6 rounded-2xl bg-surface border border-borderSubtle hover:border-accentDiscord transition duration-200 hover:-translate-y-0.5">
+                    <div class="space-y-4">
+                        <div class="w-11 h-11 rounded-xl bg-indigo-500/15 text-accentDiscord flex items-center justify-center">
+                            <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-white group-hover:text-indigo-300 transition">Discord</h3>
+                            <p class="text-sm text-slate-400 mt-1.5 leading-relaxed">
+                                Stream-Updates, Laberecke, Voice-Chats und gemeinsame Runden in SMP, Among Us & mehr.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-borderSubtle/70 flex items-center justify-between text-xs font-semibold text-indigo-300">
+                        <span>Server beitreten</span>
+                        <span class="group-hover:translate-x-1 transition">&rarr;</span>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             5. CLIPS & HIGHLIGHTS (Dynamisch über HUB_CONFIG befüllbar)
+             ================================================================= -->
+        <section id="clips" class="scroll-mt-24 space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white">Clips & Highlights</h2>
+                    <p class="text-slate-400 text-sm sm:text-base mt-1">Die besten Momente aus den Streams von zyreex_tv.</p>
+                </div>
+                <a href="https://www.twitch.tv/zyreex_tv/clips?filter=clips&range=all" target="_blank" rel="noopener noreferrer"
+                   class="text-sm font-semibold text-purple-300 hover:text-purple-200 transition">
+                    Alle Clips auf Twitch &rarr;
+                </a>
+            </div>
+
+            <div id="clips-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                <!-- Wird durch JavaScript aus HUB_CONFIG befüllt -->
+            </div>
+        </section>
+
+        <!-- =================================================================
+             6. DISCORD COMMUNITY & REGEL-ÜBERSICHT
+             ================================================================= -->
+        <section id="discord" class="scroll-mt-24 rounded-2xl bg-surface border border-borderSubtle p-6 sm:p-8 lg:p-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start">
+                <!-- Linke Spalte: Beschreibung -->
+                <div class="space-y-5">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/15 border border-indigo-500/30 text-indigo-300 text-xs font-semibold">
+                        Zyrex Streams Community
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white">Gemeinsam zocken & nichts verpassen</h2>
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                        Auf dem offiziellen Discord-Server von <strong>Zyrex Streams</strong> läuft alles zusammen:
+                        Du bekommst sofort Bescheid, sobald ein neuer Stream oder ein YouTube-Video online geht,
+                        kannst dich in der <strong>#laberecke</strong> austauschen, Vorschläge einreichen und direkt mit anderen in den Voice-Chats zocken.
+                    </p>
+                    <div class="flex flex-wrap gap-2 pt-1">
+                        <span class="px-3 py-1 rounded-lg bg-surfaceLight border border-borderSubtle text-xs text-slate-300">Zyrex-SMP (Minecraft)</span>
+                        <span class="px-3 py-1 rounded-lg bg-surfaceLight border border-borderSubtle text-xs text-slate-300">Among Us</span>
+                        <span class="px-3 py-1 rounded-lg bg-surfaceLight border border-borderSubtle text-xs text-slate-300">Roblox</span>
+                        <span class="px-3 py-1 rounded-lg bg-surfaceLight border border-borderSubtle text-xs text-slate-300">Fortnite</span>
+                        <span class="px-3 py-1 rounded-lg bg-surfaceLight border border-borderSubtle text-xs text-slate-300">Random Games</span>
+                    </div>
+                    <div class="pt-2">
+                        <a href="https://discord.gg/kjgb3KeqCz" target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-accentDiscord hover:bg-indigo-500 text-white font-semibold text-sm transition shadow-lg shadow-indigo-900/20">
+                            Jetzt dem Discord beitreten
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Rechte Spalte: Kompakte Regeln -->
+                <div class="rounded-xl bg-surfaceLight border border-borderSubtle p-5 sm:p-6 space-y-4">
+                    <h3 class="text-base font-bold text-white flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-indigo-400"></span>
+                        Das Wichtigste zu den Server-Regeln
+                    </h3>
+                    <ul class="space-y-3 text-sm text-slate-300">
+                        <li class="flex items-start gap-3">
+                            <span class="text-indigo-400 font-bold">1.</span>
+                            <span><strong>Respektvoller Umgang:</strong> Keine Beleidigungen, Mobbing, Diskriminierung, Spam oder unerlaubte Werbung.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-indigo-400 font-bold">2.</span>
+                            <span><strong>Fair Play & kein Cheating:</strong> Kein Ghosting oder Streamsniping (besonders bei Among Us) und kein absichtliches Trolling.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-indigo-400 font-bold">3.</span>
+                            <span><strong>Angenehme Voice-Chats:</strong> Nicht schreien, keine Soundboard-Spam-Aktionen und andere ausreden lassen.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-indigo-400 font-bold">4.</span>
+                            <span><strong>Datenschutz & Mod-Team:</strong> Keine privaten Daten teilen und Anweisungen der Mods respektieren. Bei Fragen privat klären.</span>
+                        </li>
+                    </ul>
+                    <p class="text-xs text-slate-500 pt-2 border-t border-borderSubtle">
+                        Bitte lies vor dem Schreiben kurz alle vollständigen Regeln im Kanal <strong>#regeln</strong>.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =================================================================
+         7. FOOTER
+         ================================================================= -->
+    <footer class="border-t border-borderSubtle mt-16 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+            <div class="flex items-center gap-2.5">
+                <p>&copy; <span id="current-year"></span> Zyreex Streams Community Hub.</p>
+                <span id="site-version" class="px-2 py-0.5 rounded-md bg-surfaceLight border border-borderSubtle text-slate-400 font-mono">v1</span>
+            </div>
+            <div class="flex items-center gap-4">
+                <a href="https://www.twitch.tv/zyreex_tv" target="_blank" rel="noopener noreferrer" class="hover:text-slate-300 transition">Twitch</a>
+                <a href="https://www.youtube.com/channel/UC_LPcw9EC06mOgtAjauAcNA" target="_blank" rel="noopener noreferrer" class="hover:text-slate-300 transition">YouTube</a>
+                <a href="https://www.youtube.com/channel/UCEOV41X-EflLj5SdlVhZqKg" target="_blank" rel="noopener noreferrer" class="hover:text-slate-300 transition">VODs</a>
+                <a href="https://discord.gg/kjgb3KeqCz" target="_blank" rel="noopener noreferrer" class="hover:text-slate-300 transition">Discord</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =================================================================
+         KONFIGURATION & DYNAMISCHE LOGIK
+         Hier kannst du Upcoming Projekt, Profilbild & Clips pflegen!
+         (Lässt sich auf Wunsch auch in eine eigene config.js auslagern.)
+         ================================================================= -->
+    <script>
+        const HUB_CONFIG = {
+            // Version der Hub-Seite (für GitHub Releases / Updates)
+            version: "v1",
+
+            // Twitch Kanalname (für das Live-Embed)
+            twitchChannel: "zyreex_tv",
+
+            // Profilbild-URL (optional: einfach echte Bild-URL eintragen)
+            avatarUrl: "https://placehold.co/160x160/1a1d28/9146ff?text=Z",
+
+            // Upcoming Projekt:
+            // Setze title auf "" (leer) oder upcomingProject auf null,
+            // dann wird die gesamte Projekt-Sektion automatisch AUSGEBLENDET!
+            upcomingProject: {
+                title: "",
+                description: "",
+                date: "",
+                link: ""
+            },
+
+            // Twitch-Clips:
+            // Einfach die Clip-IDs (das Stück nach /clip/ in der URL) eintragen.
+            // Solange die Liste leer ist, wird eine saubere Hinweiskarte angezeigt.
+            clips: [
+                // Beispiel:
+                // { title: "Bester Moment im SMP", id: "DEINE_CLIP_ID_HIER" }
+            ]
+        };
+
+        document.addEventListener("DOMContentLoaded", () => {
+            // 1. Jahr & Version im Footer setzen
+            document.getElementById("current-year").textContent = new Date().getFullYear();
+            if (HUB_CONFIG.version) {
+                document.getElementById("site-version").textContent = HUB_CONFIG.version;
+            }
+
+            // 2. Profilbild aktualisieren
+            if (HUB_CONFIG.avatarUrl) {
+                document.getElementById("nav-avatar").src = HUB_CONFIG.avatarUrl;
+                document.getElementById("hero-avatar").src = HUB_CONFIG.avatarUrl;
+            }
+
+            // 3. Upcoming Projekt anzeigen oder ausblenden
+            const proj = HUB_CONFIG.upcomingProject;
+            const projSection = document.getElementById("projekt");
+            const navProjLink = document.getElementById("nav-project-link");
+
+            if (proj && proj.title && proj.title.trim() !== "") {
+                document.getElementById("project-title").textContent = proj.title;
+                document.getElementById("project-description").textContent = proj.description || "";
+
+                const dateEl = document.getElementById("project-date");
+                if (proj.date && proj.date.trim() !== "") {
+                    dateEl.textContent = proj.date;
+                    dateEl.classList.remove("hidden");
+                }
+
+                const linkEl = document.getElementById("project-link");
+                if (proj.link && proj.link.trim() !== "") {
+                    linkEl.href = proj.link;
+                    linkEl.classList.remove("hidden");
+                }
+
+                projSection.classList.remove("hidden");
+                navProjLink.classList.remove("hidden");
+            } else {
+                projSection.classList.add("hidden");
+                navProjLink.classList.add("hidden");
+            }
+
+            // 4. Twitch Player Embed dynamisch mit aktuellem Hostnamen einbinden
+            const embedContainer = document.getElementById("twitch-embed-container");
+            const currentHost = window.location.hostname || "localhost";
+            const iframe = document.createElement("iframe");
+            iframe.src = `https://player.twitch.tv/?channel=${encodeURIComponent(HUB_CONFIG.twitchChannel)}&parent=${encodeURIComponent(currentHost)}&muted=false`;
+            iframe.className = "w-full h-full border-0";
+            iframe.allowFullscreen = true;
+            iframe.title = `${HUB_CONFIG.twitchChannel} Twitch Stream`;
+
+            embedContainer.innerHTML = "";
+            embedContainer.appendChild(iframe);
+
+            // 5. Clips-Galerie rendern
+            const clipsGrid = document.getElementById("clips-grid");
+            if (HUB_CONFIG.clips && HUB_CONFIG.clips.length > 0) {
+                HUB_CONFIG.clips.forEach(clip => {
+                    const card = document.createElement("div");
+                    card.className = "rounded-2xl overflow-hidden bg-surface border border-borderSubtle flex flex-col";
+                    card.innerHTML = `
+                        <div class="aspect-video w-full bg-black">
+                            <iframe
+                                src="https://clips.twitch.tv/embed?clip=${encodeURIComponent(clip.id)}&parent=${encodeURIComponent(currentHost)}"
+                                class="w-full h-full border-0"
+                                allowfullscreen
+                                title="${clip.title}">
+                            </iframe>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="text-sm font-semibold text-white truncate">${clip.title}</h3>
+                        </div>
+                    `;
+                    clipsGrid.appendChild(card);
+                });
+            } else {
+                // Sauberer Platzhalter, falls noch keine Clips eingetragen sind
+                clipsGrid.className = "grid grid-cols-1";
+                clipsGrid.innerHTML = `
+                    <div class="rounded-2xl bg-surface border border-borderSubtle p-8 text-center space-y-3">
+                        <p class="text-slate-300 font-medium">Hier erscheinen bald die besten Clips aus dem Stream.</p>
+                        <p class="text-xs text-slate-500">Du kannst Clip-IDs einfach oben in <code>HUB_CONFIG.clips</code> eintragen.</p>
+                        <a href="https://www.twitch.tv/zyreex_tv/clips?filter=clips&range=all" target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center justify-center px-4 py-2 rounded-xl bg-surfaceLight border border-borderSubtle hover:border-accentPurple text-sm text-white transition mt-2">
+                            Direkt zu den Twitch-Clips
+                        </a>
+                    </div>
+                `;
+            }
+        });
+    </script>
+</body>
+</html>
