@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>zyreex_tv — Community Hub</title>
+  <title>zyreex_tv — Community Hub (v2)</title>
   <link rel="icon" type="image/png" href="./favicon.png" />
 
   <style>
@@ -471,7 +471,7 @@
       <div class="social-icons" aria-label="Social Links">
         <a class="icon-btn" href="https://www.twitch.tv/zyreex_tv" target="_blank" rel="noopener">Twitch</a>
         <a class="icon-btn" href="https://www.youtube.com/channel/UC_LPcw9EC06mOgtAjauAcNA" target="_blank" rel="noopener">YT</a>
-        <a id="nav-vods-link" class="icon-btn hidden" href="https://www.youtube.com/channel/UCEOV41X-EflLj5SdlVhZqKg" target="_blank" rel="noopener">VODs</a>
+        <a class="icon-btn" href="https://www.youtube.com/channel/UCEOV41X-EflLj5SdlVhZqKg" target="_blank" rel="noopener">VODs</a>
         <a class="icon-btn" href="https://discord.gg/kjgb3KeqCz" target="_blank" rel="noopener">Discord</a>
       </div>
     </div>
@@ -559,7 +559,7 @@
           <a class="btn" href="https://www.youtube.com/channel/UC_LPcw9EC06mOgtAjauAcNA" target="_blank" rel="noopener">Hauptkanal öffnen</a>
         </article>
 
-        <article id="channel-uncut-card" class="card hidden">
+        <article class="card">
           <div>
             <h3>YouTube Uncut (VODs)</h3>
             <p>Vollständige Stream-Aufzeichnungen zum entspannten Nachholen verpasster Sessions.</p>
@@ -589,11 +589,9 @@
         <div class="empty-note">Videos werden geladen oder erscheinen hier, sobald <code>data.json</code> aktualisiert wurde.</div>
       </div>
 
-      <div id="uncut-block" class="hidden">
-        <h3 style="margin-bottom: 12px; font-size: 1.05rem;">Neueste Uncut-VODs</h3>
-        <div id="yt-uncut-list" class="media-grid">
-          <div class="empty-note">VODs werden geladen oder erscheinen hier, sobald <code>data.json</code> aktualisiert wurde.</div>
-        </div>
+      <h3 style="margin-bottom: 12px; font-size: 1.05rem;">Neueste Uncut-VODs</h3>
+      <div id="yt-uncut-list" class="media-grid">
+        <div class="empty-note">VODs werden geladen oder erscheinen hier, sobald <code>data.json</code> aktualisiert wurde.</div>
       </div>
     </section>
 
@@ -718,4 +716,69 @@
 
         [hBadge, pBadge].forEach((b) => {
           b.textContent = isLive ? "LIVE" : "OFFLINE";
-          b.className = isLive ? "badge
+          b.className = isLive ? "badge live" : "badge offline";
+        });
+
+        if (isLive) {
+          const game = data.twitch.game ? data.twitch.game + " • " : "";
+          meta.textContent = game + (data.twitch.title || "zyreex_tv ist live!");
+        } else {
+          meta.textContent = "Aktuell offline — schau dir gerne die neuesten Videos, VODs oder Clips an.";
+        }
+
+        renderVideos("yt-main-list", data.youtube || []);
+        renderVideos("yt-uncut-list", data.youtube_uncut || []);
+        renderClips("clips-list", data.twitch?.clips || []);
+      } catch (e) {
+        console.warn("data.json konnte nicht geladen werden:", e);
+      }
+    }
+
+    function escapeHtml(str = "") {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderVideos(containerId, items) {
+      const el = document.getElementById(containerId);
+      if (!el || !items.length) return;
+      el.innerHTML = items
+        .map(
+          (v) => `
+          <a class="media-card" href="${escapeHtml(v.url)}" target="_blank" rel="noopener">
+            <img src="${escapeHtml(v.thumbnail)}" alt="${escapeHtml(v.title)}" loading="lazy" />
+            <div class="media-body">
+              <h4>${escapeHtml(v.title)}</h4>
+              <span>${escapeHtml(v.published || "")}</span>
+            </div>
+          </a>
+        `
+        )
+        .join("");
+    }
+
+    function renderClips(containerId, clips) {
+      const el = document.getElementById(containerId);
+      if (!el || !clips.length) return;
+      el.innerHTML = clips
+        .map(
+          (c) => `
+          <a class="media-card" href="${escapeHtml(c.url)}" target="_blank" rel="noopener">
+            <img src="${escapeHtml(c.thumbnail)}" alt="${escapeHtml(c.title)}" loading="lazy" />
+            <div class="media-body">
+              <h4>${escapeHtml(c.title)}</h4>
+              <span>${escapeHtml(String(c.view_count ?? 0))} Aufrufe • ${escapeHtml(c.created_at || "")}</span>
+            </div>
+          </a>
+        `
+        )
+        .join("");
+    }
+
+    loadHubData();
+  </script>
+</body>
+</html>
