@@ -437,13 +437,23 @@
       color: var(--text-muted);
     }
 
-    .empty-note {
+    /* Mittige Leer-/Statusmeldung ohne Umrandung */
+    .center-message {
+      width: 100%;
+      text-align: center;
+      padding: 28px 16px;
+    }
+
+    .center-message-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .center-message-sub {
+      margin-top: 4px;
+      font-size: 0.85rem;
       color: var(--text-muted);
-      font-size: 0.9rem;
-      background: var(--bg-elevated);
-      border: 1px dashed var(--border);
-      border-radius: 12px;
-      padding: 18px;
     }
 
     /* Rules */
@@ -647,14 +657,10 @@
       </div>
 
       <h3 style="margin-bottom: 12px; font-size: 1.05rem;">Neueste YouTube-Videos</h3>
-      <div id="yt-main-list" class="media-grid" style="margin-bottom: 28px;">
-        <div class="empty-note">Videos werden geladen oder erscheinen hier, sobald <code>data.json</code> aktualisiert wurde.</div>
-      </div>
+      <div id="yt-main-list" style="margin-bottom: 28px;"></div>
 
       <h3 style="margin-bottom: 12px; font-size: 1.05rem;">Neueste Uncut-VODs</h3>
-      <div id="yt-uncut-list" class="media-grid">
-        <div class="empty-note">VODs werden geladen oder erscheinen hier, sobald <code>data.json</code> aktualisiert wurde.</div>
-      </div>
+      <div id="yt-uncut-list"></div>
     </section>
 
     <!-- Clips -->
@@ -664,9 +670,7 @@
         <p>Highlights und Momente aus dem Stream</p>
       </div>
 
-      <div id="clips-list" class="media-grid">
-        <div class="empty-note">Clips werden geladen, sobald die Twitch-Daten in <code>data.json</code> vorliegen.</div>
-      </div>
+      <div id="clips-list"></div>
     </section>
 
     <!-- Discord & Rules Overview -->
@@ -741,6 +745,13 @@
       }
     };
 
+    let currentConfig = structuredClone(FALLBACK_CONFIG);
+    let currentData = {
+      youtube: [],
+      youtube_uncut: [],
+      twitch: { is_live: false, title: "", game: "", clips: [] }
+    };
+
     const chatBtn = document.getElementById("toggle-chat-btn");
     const chatFrame = document.getElementById("twitch-chat");
     const streamGrid = document.getElementById("stream-grid");
@@ -755,6 +766,102 @@
       const willShow = chatFrame.classList.contains("hidden");
       setChatVisible(willShow);
     });
+
+    function escapeHtml(str = "") {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderCenteredNotice(containerId, title, subtitle) {
+      const el = document.getElementById(containerId);
+      if (!el) return;
+      el.className = "center-message";
+      el.innerHTML = `
+        <div class="center-message-title">${escapeHtml(title)}</div>
+        ${subtitle ? `<div class="center-message-sub">${escapeHtml(subtitle)}</div>` : ""}
+      `;
+    }
+
+    function renderVideos(containerId, items, emptyTitle, emptySub) {
+      const el = document.getElementById(containerId);
+      if (!el) return;
+      if (!Array.isArray(items) || items.length === 0) {
+        renderCenteredNotice(containerId, emptyTitle, emptySub);
+        return;
+      }
+      el.className = "media-grid";
+      el.innerHTML = items
+        .map(
+          (v) => `
+          <a class="media-card" href="${escapeHtml(v.url)}" target="_blank" rel="noopener">
+            <img src="${escapeHtml(v.thumbnail)}" alt="${escapeHtml(v.title)}" loading="lazy" />
+            <div class="media-body">
+              <h4>${escapeHtml(v.title)}</h4>
+              <span>${escapeHtml(v.published || "")}</span>
+            </div>
+          </a>
+        `
+        )
+        .join("");
+    }
+
+    function renderClips(containerId, clips, isBanned) {
+      const el = document.getElementById(containerId);
+      if (!el) return;
+
+      if (isBanned) {
+        renderCenteredNotice(
+          containerId,
+          "Der Twitchkanal ist gerade gebannt",
+          "Solange er gebannt ist, können hier garkeine Clips erscheinen"
+        );
+        return;
+      }
+
+      if (!Array.isArray(clips) || clips.length === 0) {
+        renderCenteredNotice(
+          containerId,
+          "Noch keine Twitch-Clips",
+          "Schau auf dem kanal vorbei"
+        );
+        return;
+      }
+
+      el.className = "media-grid";
+      el.innerHTML = clips
+        .map(
+          (c) => `
+          <a class="media-card" href="${escapeHtml(c.url)}" target="_blank" rel="noopener">
+            <img src="${escapeHtml(c.thumbnail)}" alt="${escapeHtml(c.title)}" loading="lazy" />
+            <div class="media-body">
+              <h4>${escapeHtml(c.title)}</h4>
+              <span>${escapeHtml(String(c.view_count ?? 0))} Aufrufe • ${escapeHtml(c.created_at || "")}</span>
+            </div>
+          </a>
+        `
+        )
+        .join("");
+    }
+
+    function renderMediaSections() {
+      const isBanned = Boolean(currentConfig?.stream?.banned);
+      renderVideos(
+        "yt-main-list",
+        currentData.youtube,
+        "Noch keine YouTube-Videos",
+        "Schau mal später vorbei"
+      );
+      renderVideos(
+        "yt-uncut-list",
+        currentData.youtube_uncut,
+        "Es gibt noch keine uncut videos",
+        "Schau mal später vorbei"
+      );
+      renderClips("clips-list", currentData.twitch?.clips, isBanned);
+    }
 
     function renderProjectFromJs() {
       const proj = window.HUB_PROJEKT || {};
@@ -788,12 +895,15 @@
     }
 
     function applyConfig(cfg, twitchData) {
-      const site = { ...FALLBACK_CONFIG.site, ...(cfg?.site || {}) };
-      const ann = { ...FALLBACK_CONFIG.announcement, ...(cfg?.announcement || {}) };
-      const stream = { ...FALLBACK_CONFIG.stream, ...(cfg?.stream || {}) };
-      const channels = { ...FALLBACK_CONFIG.channels, ...(cfg?.channels || {}) };
-      const sections = { ...FALLBACK_CONFIG.sections, ...(cfg?.sections || {}) };
+      currentConfig = {
+        site: { ...FALLBACK_CONFIG.site, ...(cfg?.site || {}) },
+        announcement: { ...FALLBACK_CONFIG.announcement, ...(cfg?.announcement || {}) },
+        stream: { ...FALLBACK_CONFIG.stream, ...(cfg?.stream || {}) },
+        channels: { ...FALLBACK_CONFIG.channels, ...(cfg?.channels || {}) },
+        sections: { ...FALLBACK_CONFIG.sections, ...(cfg?.sections || {}) }
+      };
 
+      const { site, announcement: ann, stream, channels, sections } = currentConfig;
       const channelName = (stream.twitch_channel || "zyreex_tv").trim();
       const twitchUrl = `https://www.twitch.tv/${encodeURIComponent(channelName)}`;
       const parentHost = window.location.hostname || "zyrex-tv.github.io";
@@ -810,7 +920,6 @@
         document.getElementById("hero-avatar").src = site.avatar_url;
       }
 
-      // Announcement
       const annBar = document.getElementById("announcement-bar");
       if (ann.enabled && (ann.text || "").trim()) {
         annBar.classList.remove("hidden");
@@ -827,7 +936,6 @@
         annBar.classList.add("hidden");
       }
 
-      // Links
       ["top-twitch-link", "open-twitch-btn", "card-twitch-link"].forEach((id) => {
         const el = document.getElementById(id);
         if (el) el.href = twitchUrl;
@@ -845,7 +953,6 @@
         if (el && channels.discord_url) el.href = channels.discord_url;
       });
 
-      // Stream / Ban / Pause
       const hBadge = document.getElementById("header-live-badge");
       const pBadge = document.getElementById("player-live-badge");
       const meta = document.getElementById("stream-meta");
@@ -897,7 +1004,6 @@
         }
       }
 
-      // Sections visibility
       document.getElementById("videos").classList.toggle("hidden", !sections.show_videos);
       document.getElementById("nav-videos-link").classList.toggle("hidden", !sections.show_videos);
 
@@ -906,50 +1012,8 @@
 
       document.getElementById("discord").classList.toggle("hidden", !sections.show_rules);
       document.getElementById("nav-rules-link").classList.toggle("hidden", !sections.show_rules);
-    }
 
-    function escapeHtml(str = "") {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    function renderVideos(containerId, items) {
-      const el = document.getElementById(containerId);
-      if (!el || !items.length) return;
-      el.innerHTML = items
-        .map(
-          (v) => `
-          <a class="media-card" href="${escapeHtml(v.url)}" target="_blank" rel="noopener">
-            <img src="${escapeHtml(v.thumbnail)}" alt="${escapeHtml(v.title)}" loading="lazy" />
-            <div class="media-body">
-              <h4>${escapeHtml(v.title)}</h4>
-              <span>${escapeHtml(v.published || "")}</span>
-            </div>
-          </a>
-        `
-        )
-        .join("");
-    }
-
-    function renderClips(containerId, clips) {
-      const el = document.getElementById(containerId);
-      if (!el || !clips.length) return;
-      el.innerHTML = clips
-        .map(
-          (c) => `
-          <a class="media-card" href="${escapeHtml(c.url)}" target="_blank" rel="noopener">
-            <img src="${escapeHtml(c.thumbnail)}" alt="${escapeHtml(c.title)}" loading="lazy" />
-            <div class="media-body">
-              <h4>${escapeHtml(c.title)}</h4>
-              <span>${escapeHtml(String(c.view_count ?? 0))} Aufrufe • ${escapeHtml(c.created_at || "")}</span>
-            </div>
-          </a>
-        `
-        )
-        .join("");
+      renderMediaSections();
     }
 
     async function initHub() {
@@ -961,7 +1025,13 @@
         if (!res.ok) return;
         const data = await res.json();
 
-        applyConfig(data.config || FALLBACK_CONFIG, data.twitch || null);
+        currentData = {
+          youtube: data.youtube || [],
+          youtube_uncut: data.youtube_uncut || [],
+          twitch: data.twitch || { is_live: false, title: "", game: "", clips: [] }
+        };
+
+        applyConfig(data.config || FALLBACK_CONFIG, currentData.twitch);
 
         if (data.updated_at) {
           const dt = new Date(data.updated_at);
@@ -970,10 +1040,6 @@
               "Stand: " + dt.toLocaleString("de-DE", { dateStyle: "short", timeStyle: "short" });
           }
         }
-
-        renderVideos("yt-main-list", data.youtube || []);
-        renderVideos("yt-uncut-list", data.youtube_uncut || []);
-        renderClips("clips-list", data.twitch?.clips || []);
       } catch (e) {
         console.warn("data.json konnte nicht geladen werden:", e);
       }
