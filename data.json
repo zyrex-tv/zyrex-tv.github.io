@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T14:09:26.821038+00:00",
+  "updated_at": "2026-12-31T19:02:36.427491+00:00",
   "config": {
     "site": {
       "version": "v2.2",
@@ -15,10 +15,10 @@
     },
     "stream": {
       "twitch_channel": "zyreex_tv",
-      "banned": false,
+      "banned": true,
       "ban_message": "Sorry, zyrex ist aktuell von Twitch gebannt.",
       "on_break": false,
-      "break_message": "Aktuell ist Stream-Pause – alle Updates gibt es auf Discord.",
+      "break_message": "Aktuell ist leider zwingende Stream-Pause – alle Updates gibt es auf Discord unter #laberecke.",
       "show_chat_default": false
     },
     "channels": {
