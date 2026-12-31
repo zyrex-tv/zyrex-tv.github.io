@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>zyreex_tv — Community Hub (v2)</title>
+  <title>zyreex_tv — Community Hub</title>
   <link rel="icon" type="image/png" href="./favicon.png" />
 
   <style>
@@ -52,6 +52,31 @@
 
     .hidden {
       display: none !important;
+    }
+
+    /* Announcement Banner */
+    .announcement-bar {
+      background: linear-gradient(90deg, rgba(145, 70, 255, 0.28), rgba(0, 212, 255, 0.18));
+      border-bottom: 1px solid rgba(145, 70, 255, 0.35);
+      padding: 10px 20px;
+      font-size: 0.9rem;
+    }
+
+    .announcement-inner {
+      max-width: var(--maxw);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      text-align: center;
+    }
+
+    .announcement-inner a {
+      text-decoration: underline;
+      color: var(--accent-2);
+      font-weight: 600;
     }
 
     /* Top Nav */
@@ -211,6 +236,11 @@
       color: var(--text-muted);
     }
 
+    .badge.banned {
+      background: #4a1922;
+      color: #ff9aa9;
+    }
+
     .stream-header {
       display: flex;
       align-items: center;
@@ -283,30 +313,49 @@
       aspect-ratio: auto;
     }
 
+    .stream-notice {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 22px;
+      text-align: center;
+      color: var(--text-muted);
+    }
+
+    .stream-notice.banned-box {
+      border-color: rgba(233, 25, 22, 0.45);
+      background: rgba(233, 25, 22, 0.08);
+      color: var(--text);
+    }
+
     @media (max-width: 920px) {
       .stream-grid.with-chat {
         grid-template-columns: 1fr;
       }
     }
 
-    /* Upcoming Project */
-    .project-box {
+    /* Project from projekt.js */
+    .project-card {
       background: linear-gradient(135deg, rgba(145, 70, 255, 0.16), rgba(0, 212, 255, 0.08));
       border: 1px solid rgba(145, 70, 255, 0.35);
       border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .project-banner {
+      width: 100%;
+      max-height: 280px;
+      object-fit: cover;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .project-content {
       padding: 22px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 20px;
       flex-wrap: wrap;
-    }
-
-    .project-meta {
-      font-size: 0.82rem;
-      color: var(--accent-2);
-      font-weight: 600;
-      margin-bottom: 4px;
     }
 
     /* Grids & Cards */
@@ -451,28 +500,36 @@
   </style>
 </head>
 <body>
+  <!-- Optional Announcement Banner -->
+  <div id="announcement-bar" class="announcement-bar hidden">
+    <div class="announcement-inner">
+      <span id="announcement-text"></span>
+      <a id="announcement-link" href="#" target="_blank" rel="noopener" class="hidden"></a>
+    </div>
+  </div>
+
   <!-- Top Navigation -->
   <header class="topbar">
     <div class="topbar-inner">
       <a href="#top" class="brand">
-        <img id="nav-avatar" src="./favicon.png" alt="zyreex_tv Logo" onerror="this.style.display='none'" />
-        <span>zyreex_tv</span>
+        <img id="nav-avatar" src="./favicon.png" alt="Channel Logo" onerror="this.style.display='none'" />
+        <span id="nav-brand-name">zyreex_tv</span>
       </a>
 
       <nav class="nav-links" aria-label="Seitennavigation">
         <a href="#stream">Stream</a>
         <a id="nav-project-link" href="#project-section" class="hidden">Projekt</a>
         <a href="#channels">Channels</a>
-        <a href="#videos">Videos &amp; VODs</a>
-        <a href="#clips">Clips</a>
-        <a href="#discord">Discord &amp; Regeln</a>
+        <a id="nav-videos-link" href="#videos">Videos &amp; VODs</a>
+        <a id="nav-clips-link" href="#clips">Clips</a>
+        <a id="nav-rules-link" href="#discord">Discord &amp; Regeln</a>
       </nav>
 
       <div class="social-icons" aria-label="Social Links">
-        <a class="icon-btn" href="https://www.twitch.tv/zyreex_tv" target="_blank" rel="noopener">Twitch</a>
-        <a class="icon-btn" href="https://www.youtube.com/channel/UC_LPcw9EC06mOgtAjauAcNA" target="_blank" rel="noopener">YT</a>
-        <a class="icon-btn" href="https://www.youtube.com/channel/UCEOV41X-EflLj5SdlVhZqKg" target="_blank" rel="noopener">VODs</a>
-        <a class="icon-btn" href="https://discord.gg/kjgb3KeqCz" target="_blank" rel="noopener">Discord</a>
+        <a id="top-twitch-link" class="icon-btn" href="https://www.twitch.tv/zyreex_tv" target="_blank" rel="noopener">Twitch</a>
+        <a id="top-yt-link" class="icon-btn" href="https://www.youtube.com/channel/UC_LPcw9EC06mOgtAjauAcNA" target="_blank" rel="noopener">YT</a>
+        <a id="top-vod-link" class="icon-btn" href="https://www.youtube.com/channel/UCEOV41X-EflLj5SdlVhZqKg" target="_blank" rel="noopener">VODs</a>
+        <a id="top-dc-link" class="icon-btn" href="https://discord.gg/kjgb3KeqCz" target="_blank" rel="noopener">Discord</a>
       </div>
     </div>
   </header>
@@ -481,10 +538,10 @@
     <!-- Hero & Live Stream -->
     <section id="stream" class="hero">
       <div class="hero-banner">
-        <img id="hero-avatar" class="avatar" src="./favicon.png" alt="Profilbild von zyreex_tv" onerror="this.style.display='none'" />
+        <img id="hero-avatar" class="avatar" src="./favicon.png" alt="Profilbild" onerror="this.style.display='none'" />
         <div>
           <div class="hero-title-row">
-            <h1>zyreex_tv</h1>
+            <h1 id="hero-channel-name">zyreex_tv</h1>
             <span id="header-live-badge" class="badge offline">OFFLINE</span>
           </div>
           <p id="hero-tagline" style="color: var(--text-muted);">
@@ -500,17 +557,18 @@
         </div>
         <div style="display: flex; gap: 8px; flex-wrap: wrap;">
           <button id="toggle-chat-btn" class="btn" type="button">Chat anzeigen</button>
-          <a class="btn btn-primary" href="https://www.twitch.tv/zyreex_tv" target="_blank" rel="noopener">Auf Twitch öffnen</a>
+          <a id="open-twitch-btn" class="btn btn-primary" href="https://www.twitch.tv/zyreex_tv" target="_blank" rel="noopener">Auf Twitch öffnen</a>
         </div>
       </div>
 
       <div id="stream-grid" class="stream-grid">
         <iframe
+          id="twitch-player"
           src="https://player.twitch.tv/?channel=zyreex_tv&parent=zyrex-tv.github.io"
           frameborder="0"
           allowfullscreen
           loading="lazy"
-          title="zyreex_tv Twitch Stream">
+          title="Twitch Stream">
         </iframe>
         <iframe
           id="twitch-chat"
@@ -518,20 +576,24 @@
           src="https://www.twitch.tv/embed/zyreex_tv/chat?parent=zyrex-tv.github.io&darkpopout"
           frameborder="0"
           loading="lazy"
-          title="zyreex_tv Twitch Chat">
+          title="Twitch Chat">
         </iframe>
       </div>
+
+      <div id="stream-notice" class="stream-notice hidden"></div>
     </section>
 
-    <!-- Optional Upcoming Project (auto-hidden when empty) -->
+    <!-- Optional Project from projekt.js -->
     <section id="project-section" class="hidden">
-      <div class="project-box">
-        <div>
-          <div id="project-date" class="project-meta"></div>
-          <h2 id="project-title"></h2>
-          <p id="project-desc" style="color: var(--text-muted); margin-top: 6px; max-width: 720px;"></p>
+      <div class="project-card">
+        <img id="project-banner" class="project-banner hidden" src="" alt="Projekt-Banner" onerror="this.classList.add('hidden')" />
+        <div class="project-content">
+          <div>
+            <h2 id="project-title"></h2>
+            <p id="project-desc" style="color: var(--text-muted); margin-top: 6px; max-width: 720px;"></p>
+          </div>
+          <a id="project-link" class="btn btn-primary hidden" href="#" target="_blank" rel="noopener">Zum Projekt</a>
         </div>
-        <a id="project-link" class="btn btn-primary" href="#" target="_blank" rel="noopener">Mehr erfahren</a>
       </div>
     </section>
 
@@ -545,10 +607,10 @@
       <div class="cards-4">
         <article class="card">
           <div>
-            <h3>Twitch — zyreex_tv</h3>
+            <h3 id="card-twitch-title">Twitch — zyreex_tv</h3>
             <p>Live-Streams, Gaming, Community-Aktionen und spontane Sessions direkt auf Twitch.</p>
           </div>
-          <a class="btn btn-primary" href="https://www.twitch.tv/zyreex_tv" target="_blank" rel="noopener">Zu Twitch</a>
+          <a id="card-twitch-link" class="btn btn-primary" href="https://www.twitch.tv/zyreex_tv" target="_blank" rel="noopener">Zu Twitch</a>
         </article>
 
         <article class="card">
@@ -556,7 +618,7 @@
             <h3>YouTube (Hauptkanal)</h3>
             <p>Geschnittene Videos, Highlights, Specials und ausgewählte Momente aus den Streams.</p>
           </div>
-          <a class="btn" href="https://www.youtube.com/channel/UC_LPcw9EC06mOgtAjauAcNA" target="_blank" rel="noopener">Hauptkanal öffnen</a>
+          <a id="card-yt-link" class="btn" href="https://www.youtube.com/channel/UC_LPcw9EC06mOgtAjauAcNA" target="_blank" rel="noopener">Hauptkanal öffnen</a>
         </article>
 
         <article class="card">
@@ -564,7 +626,7 @@
             <h3>YouTube Uncut (VODs)</h3>
             <p>Vollständige Stream-Aufzeichnungen zum entspannten Nachholen verpasster Sessions.</p>
           </div>
-          <a class="btn" href="https://www.youtube.com/channel/UCEOV41X-EflLj5SdlVhZqKg" target="_blank" rel="noopener">VOD-Kanal öffnen</a>
+          <a id="card-vod-link" class="btn" href="https://www.youtube.com/channel/UCEOV41X-EflLj5SdlVhZqKg" target="_blank" rel="noopener">VOD-Kanal öffnen</a>
         </article>
 
         <article class="card">
@@ -572,7 +634,7 @@
             <h3>Discord — Zyrex Streams</h3>
             <p>Ankündigungen, Laberecke, Vorschläge, Voice-Chats und Runden für SMP, Among Us, Roblox &amp; Fortnite.</p>
           </div>
-          <a class="btn" href="https://discord.gg/kjgb3KeqCz" target="_blank" rel="noopener">Server beitreten</a>
+          <a id="card-dc-link" class="btn" href="https://discord.gg/kjgb3KeqCz" target="_blank" rel="noopener">Server beitreten</a>
         </article>
       </div>
     </section>
@@ -638,100 +700,212 @@
   <footer>
     <div class="footer-inner">
       <div>zyreex_tv Community Hub • Hosted on GitHub Pages</div>
-      <span id="version-badge" class="version-tag">v2</span>
+      <span id="version-badge" class="version-tag">v2.2</span>
     </div>
   </footer>
 
+  <!-- Projekt-Konfiguration -->
+  <script src="./projekt.js"></script>
+
   <script>
-    // Zentrale Konfiguration für manuelle Anpassungen
-    const HUB_CONFIG = {
-      version: "v2",
-      avatarUrl: "./favicon.png",
-      tagline: "Zentraler Hub für Streams, Videos, Uncut-VODs, Clips und die Zyrex-Streams-Community.",
-      upcomingProject: {
-        title: "",       // Leer lassen, um das Projekt-Feld auszublenden
-        description: "",
-        date: "",
-        link: ""
+    const FALLBACK_CONFIG = {
+      site: {
+        version: "v2.2",
+        title: "zyreex_tv — Community Hub",
+        tagline: "Zentraler Hub für Streams, Videos, Uncut-VODs, Clips und die Zyrex-Streams-Community.",
+        avatar_url: "./favicon.png"
+      },
+      announcement: {
+        enabled: false,
+        text: "",
+        link_text: "",
+        link_url: ""
+      },
+      stream: {
+        twitch_channel: "zyreex_tv",
+        banned: false,
+        ban_message: "Sorry, zyrex ist aktuell von Twitch gebannt.",
+        on_break: false,
+        break_message: "Aktuell ist Stream-Pause – alle Updates gibt es auf Discord.",
+        show_chat_default: false
+      },
+      channels: {
+        youtube_main_url: "https://www.youtube.com/channel/UC_LPcw9EC06mOgtAjauAcNA",
+        youtube_uncut_url: "https://www.youtube.com/channel/UCEOV41X-EflLj5SdlVhZqKg",
+        discord_url: "https://discord.gg/kjgb3KeqCz"
+      },
+      sections: {
+        show_videos: true,
+        show_clips: true,
+        show_rules: true
       }
     };
 
-    // Basis-Config anwenden
-    document.getElementById("version-badge").textContent = HUB_CONFIG.version || "v2";
-    document.getElementById("hero-tagline").textContent = HUB_CONFIG.tagline;
-
-    if (HUB_CONFIG.avatarUrl) {
-      document.getElementById("nav-avatar").src = HUB_CONFIG.avatarUrl;
-      document.getElementById("hero-avatar").src = HUB_CONFIG.avatarUrl;
-    }
-
-    // Upcoming Projekt nur anzeigen, wenn ein Titel gesetzt ist
-    const proj = HUB_CONFIG.upcomingProject || {};
-    if (proj.title && proj.title.trim() !== "") {
-      document.getElementById("project-section").classList.remove("hidden");
-      document.getElementById("nav-project-link").classList.remove("hidden");
-      document.getElementById("project-title").textContent = proj.title;
-      document.getElementById("project-desc").textContent = proj.description || "";
-      document.getElementById("project-date").textContent = proj.date || "";
-
-      const projLink = document.getElementById("project-link");
-      if (proj.link && proj.link.trim() !== "") {
-        projLink.href = proj.link;
-        projLink.classList.remove("hidden");
-      } else {
-        projLink.classList.add("hidden");
-      }
-    }
-
-    // Twitch Chat Toggle
     const chatBtn = document.getElementById("toggle-chat-btn");
     const chatFrame = document.getElementById("twitch-chat");
     const streamGrid = document.getElementById("stream-grid");
 
+    function setChatVisible(visible) {
+      chatFrame.classList.toggle("hidden", !visible);
+      streamGrid.classList.toggle("with-chat", visible);
+      chatBtn.textContent = visible ? "Chat ausblenden" : "Chat anzeigen";
+    }
+
     chatBtn?.addEventListener("click", () => {
-      const isHidden = chatFrame.classList.toggle("hidden");
-      streamGrid.classList.toggle("with-chat", !isHidden);
-      chatBtn.textContent = isHidden ? "Chat anzeigen" : "Chat ausblenden";
+      const willShow = chatFrame.classList.contains("hidden");
+      setChatVisible(willShow);
     });
 
-    // Daten aus data.json laden
-    async function loadHubData() {
-      try {
-        const res = await fetch("./data.json?t=" + Date.now());
-        if (!res.ok) return;
-        const data = await res.json();
+    function renderProjectFromJs() {
+      const proj = window.HUB_PROJEKT || {};
+      const title = (proj.titel || "").trim();
+      const desc = (proj.beschreibung || "").trim();
+      const banner = (proj.banner || "").trim();
+      const link = (proj.link || "").trim();
 
-        if (data.updated_at) {
-          const dt = new Date(data.updated_at);
-          if (!Number.isNaN(dt.getTime())) {
-            document.getElementById("last-updated-label").textContent =
-              "Stand: " + dt.toLocaleString("de-DE", { dateStyle: "short", timeStyle: "short" });
-          }
+      if (!title) return;
+
+      document.getElementById("project-section").classList.remove("hidden");
+      document.getElementById("nav-project-link").classList.remove("hidden");
+      document.getElementById("project-title").textContent = title;
+      document.getElementById("project-desc").textContent = desc;
+
+      const bannerEl = document.getElementById("project-banner");
+      if (banner) {
+        bannerEl.src = banner;
+        bannerEl.classList.remove("hidden");
+      } else {
+        bannerEl.classList.add("hidden");
+      }
+
+      const linkEl = document.getElementById("project-link");
+      if (link) {
+        linkEl.href = link;
+        linkEl.classList.remove("hidden");
+      } else {
+        linkEl.classList.add("hidden");
+      }
+    }
+
+    function applyConfig(cfg, twitchData) {
+      const site = { ...FALLBACK_CONFIG.site, ...(cfg?.site || {}) };
+      const ann = { ...FALLBACK_CONFIG.announcement, ...(cfg?.announcement || {}) };
+      const stream = { ...FALLBACK_CONFIG.stream, ...(cfg?.stream || {}) };
+      const channels = { ...FALLBACK_CONFIG.channels, ...(cfg?.channels || {}) };
+      const sections = { ...FALLBACK_CONFIG.sections, ...(cfg?.sections || {}) };
+
+      const channelName = (stream.twitch_channel || "zyreex_tv").trim();
+      const twitchUrl = `https://www.twitch.tv/${encodeURIComponent(channelName)}`;
+      const parentHost = window.location.hostname || "zyrex-tv.github.io";
+
+      document.title = site.title || `${channelName} — Community Hub`;
+      document.getElementById("version-badge").textContent = site.version || "v2.2";
+      document.getElementById("nav-brand-name").textContent = channelName;
+      document.getElementById("hero-channel-name").textContent = channelName;
+      document.getElementById("hero-tagline").textContent = site.tagline || "";
+      document.getElementById("card-twitch-title").textContent = `Twitch — ${channelName}`;
+
+      if (site.avatar_url) {
+        document.getElementById("nav-avatar").src = site.avatar_url;
+        document.getElementById("hero-avatar").src = site.avatar_url;
+      }
+
+      // Announcement
+      const annBar = document.getElementById("announcement-bar");
+      if (ann.enabled && (ann.text || "").trim()) {
+        annBar.classList.remove("hidden");
+        document.getElementById("announcement-text").textContent = ann.text.trim();
+        const annLink = document.getElementById("announcement-link");
+        if ((ann.link_url || "").trim()) {
+          annLink.href = ann.link_url.trim();
+          annLink.textContent = (ann.link_text || "Mehr erfahren").trim();
+          annLink.classList.remove("hidden");
+        } else {
+          annLink.classList.add("hidden");
         }
+      } else {
+        annBar.classList.add("hidden");
+      }
 
-        const isLive = Boolean(data.twitch?.is_live);
-        const hBadge = document.getElementById("header-live-badge");
-        const pBadge = document.getElementById("player-live-badge");
-        const meta = document.getElementById("stream-meta");
+      // Links
+      ["top-twitch-link", "open-twitch-btn", "card-twitch-link"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.href = twitchUrl;
+      });
+      ["top-yt-link", "card-yt-link"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el && channels.youtube_main_url) el.href = channels.youtube_main_url;
+      });
+      ["top-vod-link", "card-vod-link"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el && channels.youtube_uncut_url) el.href = channels.youtube_uncut_url;
+      });
+      ["top-dc-link", "card-dc-link"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el && channels.discord_url) el.href = channels.discord_url;
+      });
 
+      // Stream / Ban / Pause
+      const hBadge = document.getElementById("header-live-badge");
+      const pBadge = document.getElementById("player-live-badge");
+      const meta = document.getElementById("stream-meta");
+      const notice = document.getElementById("stream-notice");
+      const playerFrame = document.getElementById("twitch-player");
+
+      playerFrame.src = `https://player.twitch.tv/?channel=${encodeURIComponent(channelName)}&parent=${encodeURIComponent(parentHost)}`;
+      chatFrame.src = `https://www.twitch.tv/embed/${encodeURIComponent(channelName)}/chat?parent=${encodeURIComponent(parentHost)}&darkpopout`;
+
+      if (stream.banned) {
+        [hBadge, pBadge].forEach((b) => {
+          b.textContent = "GEBANNT";
+          b.className = "badge banned";
+        });
+        meta.textContent = "Stream aktuell nicht verfügbar.";
+        streamGrid.classList.add("hidden");
+        chatBtn.classList.add("hidden");
+        notice.className = "stream-notice banned-box";
+        notice.textContent = stream.ban_message || "Sorry, zyrex ist aktuell von Twitch gebannt.";
+        notice.classList.remove("hidden");
+      } else if (stream.on_break) {
+        [hBadge, pBadge].forEach((b) => {
+          b.textContent = "PAUSE";
+          b.className = "badge offline";
+        });
+        meta.textContent = "Stream-Pause";
+        streamGrid.classList.add("hidden");
+        chatBtn.classList.add("hidden");
+        notice.className = "stream-notice";
+        notice.textContent = stream.break_message || "Aktuell ist Stream-Pause.";
+        notice.classList.remove("hidden");
+      } else {
+        streamGrid.classList.remove("hidden");
+        chatBtn.classList.remove("hidden");
+        notice.classList.add("hidden");
+        setChatVisible(Boolean(stream.show_chat_default));
+
+        const isLive = Boolean(twitchData?.is_live);
         [hBadge, pBadge].forEach((b) => {
           b.textContent = isLive ? "LIVE" : "OFFLINE";
           b.className = isLive ? "badge live" : "badge offline";
         });
 
         if (isLive) {
-          const game = data.twitch.game ? data.twitch.game + " • " : "";
-          meta.textContent = game + (data.twitch.title || "zyreex_tv ist live!");
+          const game = twitchData.game ? twitchData.game + " • " : "";
+          meta.textContent = game + (twitchData.title || `${channelName} ist live!`);
         } else {
           meta.textContent = "Aktuell offline — schau dir gerne die neuesten Videos, VODs oder Clips an.";
         }
-
-        renderVideos("yt-main-list", data.youtube || []);
-        renderVideos("yt-uncut-list", data.youtube_uncut || []);
-        renderClips("clips-list", data.twitch?.clips || []);
-      } catch (e) {
-        console.warn("data.json konnte nicht geladen werden:", e);
       }
+
+      // Sections visibility
+      document.getElementById("videos").classList.toggle("hidden", !sections.show_videos);
+      document.getElementById("nav-videos-link").classList.toggle("hidden", !sections.show_videos);
+
+      document.getElementById("clips").classList.toggle("hidden", !sections.show_clips);
+      document.getElementById("nav-clips-link").classList.toggle("hidden", !sections.show_clips);
+
+      document.getElementById("discord").classList.toggle("hidden", !sections.show_rules);
+      document.getElementById("nav-rules-link").classList.toggle("hidden", !sections.show_rules);
     }
 
     function escapeHtml(str = "") {
@@ -778,7 +952,34 @@
         .join("");
     }
 
-    loadHubData();
+    async function initHub() {
+      renderProjectFromJs();
+      applyConfig(FALLBACK_CONFIG, null);
+
+      try {
+        const res = await fetch("./data.json?t=" + Date.now());
+        if (!res.ok) return;
+        const data = await res.json();
+
+        applyConfig(data.config || FALLBACK_CONFIG, data.twitch || null);
+
+        if (data.updated_at) {
+          const dt = new Date(data.updated_at);
+          if (!Number.isNaN(dt.getTime())) {
+            document.getElementById("last-updated-label").textContent =
+              "Stand: " + dt.toLocaleString("de-DE", { dateStyle: "short", timeStyle: "short" });
+          }
+        }
+
+        renderVideos("yt-main-list", data.youtube || []);
+        renderVideos("yt-uncut-list", data.youtube_uncut || []);
+        renderClips("clips-list", data.twitch?.clips || []);
+      } catch (e) {
+        console.warn("data.json konnte nicht geladen werden:", e);
+      }
+    }
+
+    initHub();
   </script>
 </body>
 </html>
