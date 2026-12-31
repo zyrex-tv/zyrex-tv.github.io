@@ -2,9 +2,8 @@ name: Update Hub Data
 
 on:
   schedule:
-    # Läuft alle 15 Minuten
     - cron: '*/15 * * * *'
-  workflow_dispatch: # Ermöglicht manuellen Start im "Actions"-Tab
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -22,7 +21,7 @@ jobs:
           python-version: '3.11'
 
       - name: Abhängigkeiten installieren
-        run: pip install requests
+        run: pip install requests pyyaml
 
       - name: Daten abrufen
         env:
