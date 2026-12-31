@@ -12,10 +12,10 @@ announcement:
 
 stream:
   twitch_channel: "zyreex_tv"
-  banned: false
+  banned: true
   ban_message: "Sorry, zyrex ist aktuell von Twitch gebannt."
   on_break: false
-  break_message: "Aktuell ist Stream-Pause – alle Updates gibt es auf Discord."
+  break_message: "Aktuell ist leider zwingende Stream-Pause – alle Updates gibt es auf Discord unter #laberecke."
   show_chat_default: false
 
 channels:
