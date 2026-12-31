@@ -1,0 +1,29 @@
+site:
+  version: "v2.2"
+  title: "zyreex_tv — Community Hub"
+  tagline: "Zentraler Hub für Streams, Videos, Uncut-VODs, Clips und die Zyrex-Streams-Community."
+  avatar_url: "./favicon.png"
+
+announcement:
+  enabled: false
+  text: ""
+  link_text: ""
+  link_url: ""
+
+stream:
+  twitch_channel: "zyreex_tv"
+  banned: false
+  ban_message: "Sorry, zyrex ist aktuell von Twitch gebannt."
+  on_break: false
+  break_message: "Aktuell ist Stream-Pause – alle Updates gibt es auf Discord."
+  show_chat_default: false
+
+channels:
+  youtube_main_url: "https://www.youtube.com/channel/UC_LPcw9EC06mOgtAjauAcNA"
+  youtube_uncut_url: "https://www.youtube.com/channel/UCEOV41X-EflLj5SdlVhZqKg"
+  discord_url: "https://discord.gg/kjgb3KeqCz"
+
+sections:
+  show_videos: true
+  show_clips: true
+  show_rules: true
