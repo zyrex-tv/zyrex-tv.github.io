@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T00:25:33.451316+00:00",
+  "updated_at": "2027-01-01T07:24:10.536912+00:00",
   "config": {
     "site": {
       "version": "v2.2",
@@ -38,35 +38,6 @@
     "game": "",
     "clips": []
   },
-  "youtube": [
-    {
-      "id": "GWGS4oQOsrE",
-      "title": "Noch eine geilo runde mit den superjungs!! 「Catch the Fly」",
-      "url": "https://www.youtube.com/watch?v=GWGS4oQOsrE",
-      "thumbnail": "https://i.ytimg.com/vi/GWGS4oQOsrE/hqdefault.jpg",
-      "published": "2026-11-13"
-    },
-    {
-      "id": "91-emJuyqXk",
-      "title": "Wir spielen CATCH THE FLY! 「Catch the Fly」",
-      "url": "https://www.youtube.com/watch?v=91-emJuyqXk",
-      "thumbnail": "https://i.ytimg.com/vi/91-emJuyqXk/hqdefault.jpg",
-      "published": "2026-11-06"
-    },
-    {
-      "id": "rJiB1FUWOq4",
-      "title": "Mein ZUSCHAUER cheatet in ROBLOX???!!! 「ROBLOX DOORS」",
-      "url": "https://www.youtube.com/watch?v=rJiB1FUWOq4",
-      "thumbnail": "https://i.ytimg.com/vi/rJiB1FUWOq4/hqdefault.jpg",
-      "published": "2026-11-06"
-    },
-    {
-      "id": "mfjvOXIvRqs",
-      "title": "Einer der LUSTIGSTEN Streams im ZYREX SMP! 「ZYREX-SMP」",
-      "url": "https://www.youtube.com/watch?v=mfjvOXIvRqs",
-      "thumbnail": "https://i.ytimg.com/vi/mfjvOXIvRqs/hqdefault.jpg",
-      "published": "2026-10-28"
-    }
-  ],
+  "youtube": [],
   "youtube_uncut": []
 }
